@@ -1,12 +1,14 @@
+import java.util.ArrayList;
+
 public class UserDetails {
 
     private String uName;
     private int uId;
     private  String uEmail;
-    private int uPhone;
+    private long uPhone;
     private int uAccBalance;
 
-    public UserDetails(String uName, int uAccBalance, int uPhone, String uEmail, int uId) {
+    public UserDetails(String uName, int uAccBalance, long uPhone, String uEmail, int uId) {
         this.uName = uName;
         this.uAccBalance = uAccBalance;
         this.uPhone = uPhone;
@@ -14,7 +16,25 @@ public class UserDetails {
         this.uId = uId;
     }
 
+   private ArrayList<Integer> deposites = new ArrayList<>();
+   private ArrayList<Integer> withdrawls = new ArrayList<>();
     public UserDetails() {
+    }
+
+
+    public ArrayList<Integer> getDeposites(){
+
+        return deposites;
+    }
+    public ArrayList<Integer> getWithdrawls(){
+
+        return  withdrawls;
+    }
+    public void setDeposites(int amounnt){
+        deposites.add(amounnt);
+    }
+    public  void setWithdrawls(int wammount){
+        withdrawls.add(wammount);
     }
 
     public String getuName() {
@@ -25,11 +45,11 @@ public class UserDetails {
         this.uName = uName;
     }
 
-    public int getuPhone() {
+    public long getuPhone() {
         return uPhone;
     }
 
-    public void setuPhone(int uPhone) {
+    public void setuPhone(long uPhone) {
         this.uPhone = uPhone;
     }
 
